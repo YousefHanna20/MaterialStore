@@ -1,4 +1,4 @@
-import { Box, IconButton, Paper, Typography } from '@mui/material'
+import { Box,  IconButton, Paper, Typography } from '@mui/material'
 import React from 'react'
 import useUpdateCartItem from '../../hooks/useUpdateCartItem'
 import RemoveIcon from '@mui/icons-material/Remove';
@@ -33,6 +33,7 @@ export default function CartItem({item}) {
 
 
   return (
+    <>
     <Paper sx={{p:2 , mb:3, display: 'flex' , justifyContent:'space-between' , alignItems: 'center'}}>
         <Box>
             <Typography>{item.productName}</Typography>
@@ -51,7 +52,8 @@ export default function CartItem({item}) {
         <Typography>Total : ${item.totalPrice}</Typography>
         <IconButton onClick={handleRemove} disabled = {isRemovePending}>
             <DeleteIcon fontSize = 'small'/>
-          </IconButton>
+        </IconButton>
     </Paper>
+    </>
   )
 }

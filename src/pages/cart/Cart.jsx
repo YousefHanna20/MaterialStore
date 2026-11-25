@@ -5,10 +5,23 @@ import { Alert, Box, Button, CircularProgress, Typography } from '@mui/material'
 import { Link } from 'react-router';
 import CartItem from './CartItem';
 import CartSummary from '../../components/cart/CartSummary';
+import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
+import useClearCart from '../../hooks/useClearCart';
 
 export default function Cart() {
   const token = useAuthStore((state)=> state.token);
   const {data,isPending, isError} =useCart();
+  const { mutate: clearCart, isPending: isClearing } = useClearCart();
+  const handleClearCart = ()=> {
+    clearCart({
+      onSuccess:()=>{
+        toast.success("Cart cleared");
+      },
+      onError:()=>{
+        toast.error('Failed to clear the cart');
+      }
+    })
+  }
   if(!token){
     return(
         <Box sx={{textAlign:'center' , py:10}}>
@@ -32,7 +45,7 @@ export default function Cart() {
         <Box>
             <Typography>
                 Your Cart is Empty 
-                <Button component = {Link} to = '/products'>Shop Now</Button>
+                <Button component = {Link} to = '/'>Shop Now</Button>
             </Typography>
         </Box>
     )
@@ -44,6 +57,9 @@ export default function Cart() {
             {data?.items.map((item)=>(
                 <CartItem item = {item}/>
             ))}
+            <Button variant='outlined' color = 'error' startIcon={<DeleteSweepIcon />} onClick ={handleClearCart} disabled = {isClearing}>
+               Clear My Cart
+            </Button>
         </Box>
         <Box>
             <CartSummary total = {data?.cartTotal}/>
