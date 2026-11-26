@@ -27,12 +27,12 @@ export default function ForgotPassword() {
   }
     return(
       <Container maxWidth = 'sm'>
-        <Box sx={{boxShadow:3 , bgcolor: 'white' , borderRadius:3}}>
+        <Box sx={{boxShadow:3 , bgcolor: 'background.paper' , borderRadius:3}}>
           <Typography variant = 'h4'component = 'h2' sx = {{mb:3 , textAlign:'center' }}>Login</Typography>
           {serverError? <Alert severity='error'>{serverError}.</Alert>: ""}
           {success? <Alert severity='success'>{success}</Alert>: ""}
           <Box component = 'form' onSubmit = {handleSubmit(onSubmit)}>
-            <TextField label = "Email" fullWidth {...register('email')} error = {errors.email} helperText ={errors.email?.message}/>
+            <TextField label = "Email"  {...register('email')} error = {errors.email} helperText ={errors.email?.message}/>
             <Button type = 'submit' variant = 'contained' fullWidth sx = {{mt:3}} disabled = {isSubmitting}>
               {isSubmitting? "LOADING..." : "Send Code"}
             </Button>   

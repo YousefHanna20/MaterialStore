@@ -1,0 +1,72 @@
+import {createTheme} from "@mui/material/styles"
+
+const lightPalette = {
+  mode:'light',
+  primary:{
+    main:'#00796B',
+  },
+  secondary:{
+    main:'#D32F2F',
+  },
+  background:{
+    default:'#F7F7F7',
+    paper:"#F7F7F7",
+  },
+  text:{
+    primary:'#171010',
+
+  }
+}
+
+const darkPalette ={
+    mode:'dark',
+  primary:{
+    main:'#00796B',
+  },
+  secondary:{
+    main:'#D32F2F',
+  },
+  background:{
+    default:'#171010',
+    paper: '##211818.',
+  },
+  text:{
+    primary:'#f7f7f7',
+
+  }
+}
+
+
+const theme = createTheme({
+  palette:{
+    primary:{
+        main: '#00796B',
+        contrastText:'#f7f7f7',
+    },
+  },
+})
+
+
+export const getTheme = (mode)=>{
+    return createTheme({
+        palette: mode=== 'light'? lightPalette:darkPalette,
+        typography:{
+            button:{
+                textTransform: 'capitalize'
+            }
+        },
+        shape:{
+            borderRadius: 12,
+        },
+        components:{
+            MuiTextField:{
+                defaultProps:{
+                    fullWidth:true,
+                    margin: 'normal',
+                }
+            }
+        }
+    });
+}
+
+export default theme;

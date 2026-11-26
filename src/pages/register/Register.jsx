@@ -33,16 +33,16 @@ export default function Register() {
   }
     return(
       <Container maxWidth = 'sm'>
-        <Box sx={{boxShadow:3 , bgcolor: 'white' , borderRadius:3}}>
+        <Box sx={{boxShadow:3 , bgcolor: 'background.paper' , borderRadius:3}}>
           <Typography variant = 'h4'component = 'h2' sx = {{mb:3 , textAlign:'center' }}>Create Account</Typography>
           {serverError? <Alert severity='error'>{serverError}.</Alert>: ""}
           {success? <Alert severity='success'>{success}</Alert>: ""}
           <Box component = 'form' onSubmit = {handleSubmit(onSubmit)}>
-            <TextField label = "Full Name" fullWidth {...register('fullName')} error = {errors.fullName} helperText ={errors.fullName?.message}/>
-            <TextField label = "User Name" fullWidth {...register('userName')} error = {errors.userName} helperText ={errors.userName?.message}/>
-            <TextField label = "Email" fullWidth {...register('email')} error = {errors.email} helperText ={errors.email?.message}/>
-            <TextField label = "Phone Number" fullWidth {...register('phoneNumber')} error = {errors.phoneNumber} helperText ={errors.phoneNumber?.message}/>
-            <TextField label = "Password" fullWidth {...register('password')} error = {errors.password} helperText ={errors.password?.message}/>
+            <TextField label = "Full Name"  {...register('fullName')} error = {errors.fullName} helperText ={errors.fullName?.message}/>
+            <TextField label = "User Name"  {...register('userName')} error = {errors.userName} helperText ={errors.userName?.message}/>
+            <TextField label = "Email"  {...register('email')} error = {errors.email} helperText ={errors.email?.message}/>
+            <TextField label = "Phone Number"  {...register('phoneNumber')} error = {errors.phoneNumber} helperText ={errors.phoneNumber?.message}/>
+            <TextField label = "Password"  {...register('password')} error = {errors.password} helperText ={errors.password?.message}/>
             <Button type = 'submit' variant = 'contained' fullWidth sx = {{mt:3}} disabled = {isSubmitting}>
               {isSubmitting? "LOADING..." : "REGISTER"}
             </Button>   
