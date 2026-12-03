@@ -5,12 +5,17 @@ import { useAuthStore } from '../../store/useAuthStore'
 import { useThemeStore } from '../../store/themeStore';
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
+import { useLanguageStore } from '../../store/languageStore';
+import { useTranslation } from 'react-i18next';
 
 export default function Navbar() {
   const token = useAuthStore((state) => state.token);
   const logout= useAuthStore((state) => state.logout );
   const toggleMode = useThemeStore((state) => state.toggleMode);
   const mode =useThemeStore((state)=> state.mode);
+  const language = useLanguageStore((state)=> state.language);
+  const toggleLanguage = useLanguageStore((state)=> state.toggleLanguage);
+  const {t} = useTranslation();
   return (
     <AppBar position= 'static'>
       <Toolbar>
@@ -22,14 +27,17 @@ export default function Navbar() {
             {mode == 'light' ? <DarkModeIcon/> : <LightModeIcon/>}
           </IconButton>
         </Tooltip>
+        <Button onClick={toggleLanguage} sx={{color : 'white'}}>
+          {t('nav.switchLanguage')}
+        </Button>
         <Box sx = {{flexGrow: 1}}>
-          <Button color= 'inherit' component = {Link}>Home</Button>
-          <Button color = 'inherit' component = {Link} to = '/cart'>Cart</Button>
+          <Button color= 'inherit' component = {Link}>{t('nav.home')}</Button>
+          <Button color = 'inherit' component = {Link} to = '/cart'>{t('nav.carts')}</Button>
           { token ? <>
-            <Button color = 'inherit' onClick = {logout}>Logout</Button>
+            <Button color = 'inherit' onClick = {logout}>{t('nav.logout')}</Button>
             </> : <>
-            <Button color = 'inherit' component = {Link} to = '/login' >Login</Button>
-            <Button color = 'inherit' component = {Link} to = '/register' >Register</Button>
+            <Button color = 'inherit' component = {Link} to = '/login' >{t('nav.login')}</Button>
+            <Button color = 'inherit' component = {Link} to = '/register' >{t('nav.register')}</Button>
           </>
           
           }

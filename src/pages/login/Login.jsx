@@ -7,6 +7,7 @@ import { loginSchema } from "../../validation/authSchemas";
 import { Link } from "react-router";
 import { useNavigate } from "react-router";
 import { useAuthStore } from "../../store/useAuthStore";
+import { useTranslation } from "react-i18next";
 export default function Login() {
   const {register , handleSubmit ,formState: {errors , isSubmitting}} = useForm(
     {
@@ -17,9 +18,11 @@ export default function Login() {
   const [success, setSuccess] = useState(null);
   const login = useAuthStore((state)=> state.login);
   const navigate = useNavigate();
+  const {t} = useTranslation();
   const onSubmit = async(data) =>{
     try{
       const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Login' , data);
+      
       console.log(response);
       setSuccess(true);
       login(response.data.accessToken);
@@ -40,7 +43,7 @@ export default function Login() {
     return(
       <Container maxWidth = 'sm'>
         <Box sx={{boxShadow:3 , bgcolor: 'background.paper' , borderRadius:3}}>
-          <Typography variant = 'h4'component = 'h2' sx = {{mb:3 , textAlign:'center' }}>Login</Typography>
+          <Typography variant = 'h4'component = 'h2' sx = {{mb:3 , textAlign:'center' }}>{t('login.login')}</Typography>
           {serverError? <Alert severity='error'>{serverError}.</Alert>: ""}
           {success? <Alert severity='success'>{success}</Alert>: ""}
           <Box component = 'form' onSubmit = {handleSubmit(onSubmit)}>
@@ -49,8 +52,8 @@ export default function Login() {
             <Button type = 'submit' variant = 'contained' fullWidth sx = {{mt:3}} disabled = {isSubmitting}>
               {isSubmitting? "LOADING..." : "LOGIN"}
             </Button>   
-            <Typography variant = 'body2' sx= {{m:2}}>Don't have an account?
-              <Link to = '/register'>Register</Link>
+            <Typography variant = 'body2' sx= {{m:2}}>{t('login.notHaveAccount')}
+              <Link to = '/register'>{t('login.register')}</Link>
             </Typography> 
             
           </Box>

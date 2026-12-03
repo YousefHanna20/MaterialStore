@@ -1,0 +1,30 @@
+{
+    "nav": {
+        "home": "الرئيسية",
+        "carts": "السلة",
+        "login": "تسجيل الدخول",
+        "register": "إنشاء حساب",
+        "logout": "تسجيل الخروج",
+        "switchLanguage": "English"
+    },
+    "home": {
+        "categories": "الفئات",
+        "products": "المنتجات",
+        "loadCategoriesError": "فشل تحميل الفئات",
+        "loadProductError": "فشل تحميل المنتجات"
+    },
+    "product-details": {
+        "addToCart": "أضف إلى السلة",
+        "adding...": "جارٍ الإضافة...",
+        "inStock": "متوفر",
+        "outStock": "غير متوفر",
+        "reviews": "التقييمات",
+        "noReviews": "لا توجد تقييمات بعد"
+    },
+    "login":{
+        "login": "تسجيل الدخول",
+        "register": "اشتراك",
+        "notHaveAccount": "ليس لديك حساب؟"
+    }
+
+}
