@@ -1,7 +1,7 @@
 {
     "nav":{
         "home": "Home",
-        "carts": "Carts",
+        "carts": "Cart",
         "login": "Login",
         "register":"Register",
         "logout": "Logout",
@@ -22,13 +22,24 @@
         "noReviews": "No Reviews Yet"
 
     },
+    "cart":{
+        "empty": "Your Cart is Empty",
+        "shop": "Shop Now",
+        "summary": "Order Summary",
+        "checkout": "Checkout",
+        "proceed": "Proceed To Checkout",
+        "clear": "Clear My Cart"
+    },
     "login":{
         "login": "Login",
         "register": "Register",
         "notHaveAccount": "Don't hava an account?"
-        
-
-     
+    },
+    "checkout":{
+        "checkout":"Checkout",
+        "method": "Payment Method",
+        "placeOrder": "Place Order",
+        "loadItemsError": "Failed to Load Cart Items"
     }
     
 

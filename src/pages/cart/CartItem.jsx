@@ -7,10 +7,10 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import useRemoveItemCart from '../../hooks/useRemoveItemCart';
 import { toast } from 'react-toastify';
 
+
 export default function CartItem({item}) {
   const {mutate: updateCartItem, isPending} = useUpdateCartItem();
   const {mutate:removeCartItem, isPending:isRemovePending}= useRemoveItemCart();
-
   const handleIncrease= ()=>{
     updateCartItem({productId: item.productId, count: item.count+1})
     console.log('add')

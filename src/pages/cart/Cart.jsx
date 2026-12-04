@@ -7,10 +7,12 @@ import CartItem from './CartItem';
 import CartSummary from '../../components/cart/CartSummary';
 import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
 import useClearCart from '../../hooks/useClearCart';
+import { useTranslation } from 'react-i18next';
 
 export default function Cart() {
   const token = useAuthStore((state)=> state.token);
   const {data,isPending, isError} =useCart();
+  const {t} = useTranslation();
   const { mutate: clearCart, isPending: isClearing } = useClearCart();
   const handleClearCart = ()=> {
     clearCart({
@@ -22,18 +24,6 @@ export default function Cart() {
       }
     })
   }
-  if(!token){
-    return(
-        <Box sx={{textAlign:'center' , py:10}}>
-            <Typography variant = 'h5' sx={{mb:2}}>
-                Please Login to View Your Cart
-            </Typography>
-            <Button component = {Link} to='/login'>
-               Login
-            </Button>
-        </Box>
-    )
-  }
   if(isPending){
     <CircularProgress/>
   }
@@ -44,8 +34,8 @@ export default function Cart() {
     return(
         <Box>
             <Typography>
-                Your Cart is Empty 
-                <Button component = {Link} to = '/'>Shop Now</Button>
+                {t('cart.empty')}
+                <Button component = {Link} to = '/'>{t('cart.shop')}</Button>
             </Typography>
         </Box>
     )
@@ -58,12 +48,15 @@ export default function Cart() {
                 <CartItem item = {item}/>
             ))}
             <Button variant='outlined' color = 'error' startIcon={<DeleteSweepIcon />} onClick ={handleClearCart} disabled = {isClearing}>
-               Clear My Cart
+               {t('cart.clear')}
             </Button>
         </Box>
         <Box>
             <CartSummary total = {data?.cartTotal}/>
         </Box>
+        <Button variant = 'contained' component= {Link} to= '/checkout'>
+           {t('cart.proceed')}
+        </Button>
     </Box>
   )
 }

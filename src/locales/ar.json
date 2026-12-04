@@ -21,10 +21,23 @@
         "reviews": "التقييمات",
         "noReviews": "لا توجد تقييمات بعد"
     },
+    "cart": {
+        "empty": "السلة فارغة",
+        "shop": "تسوق الأن",
+        "summary": "ملخص الطلب",
+        "checkout": "إتمام الشراء",
+        "proceed": "المتابعة إلى إتمام الشراء",
+        "clear": "إفراغ السلة"
+    },
     "login":{
         "login": "تسجيل الدخول",
         "register": "اشتراك",
         "notHaveAccount": "ليس لديك حساب؟"
+    },
+    "checkout": {
+        "checkout": "إتمام الشراء",
+        "method": "طريقة الدفع",
+        "placeOrder": "تأكيد الطلب",
+        "loadItemsError": "فشل تحميل المنتجات"
     }
-
 }
