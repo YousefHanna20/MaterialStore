@@ -47,13 +47,15 @@ const theme = createTheme({
 })
 
 
-export const getTheme = (mode)=>{
+export const getTheme = (mode , direction)=>{
     return createTheme({
+        direction: direction,
         palette: mode=== 'light'? lightPalette:darkPalette,
         typography:{
             button:{
                 textTransform: 'capitalize'
-            }
+            },
+            fontFamily: direction === 'rtl' ? 'Cairo': 'Roboto'
         },
         shape:{
             borderRadius: 12,

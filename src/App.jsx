@@ -14,13 +14,14 @@ const queryClient = new QueryClient();
 
 export default function App() {
    const mode = useThemeStore((state) => state.mode);
-   const theme = getTheme(mode);
    const language = useLanguageStore((state)=>state.language);
+   const direction = language == 'ar'? 'rtl':'ltr'
+   const theme = getTheme(mode, direction);
    useEffect(()=>{
     i18n.changeLanguage(language);
     document.documentElement.dir = language == 'ar'? 'rtl':'ltr';
     document.documentElement.lang = language
-   }, [language])
+   }, [language , direction])
 
 
   return (

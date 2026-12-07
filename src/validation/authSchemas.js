@@ -51,4 +51,24 @@ export const resetPasswordSchema = yup.object(
 
     }
 )
+// Profile Auth
+const passwordRules = yup.string()
+  .min(8, "Password must be at least 8 characters")
+  .matches(/[A-Z]/, "Password must contain an uppercase letter")
+  .matches(/[a-z]/, "Password must contain a lowercase letter")
+  .matches(/[0-9]/, "Password must contain a number")
+  .matches(/[^A-Za-z0-9]/, "Add a special character (e.g. @, #, !)");
+
+export const changeEmailSchema = yup.object({
+  newEmail: yup.string().required("New email is required").email("Invalid email format"),
+});
+
+export const changePasswordSchema = yup.object({
+  currentPassword: yup.string().required("Current password is required"),
+  newPassword: passwordRules.required("New password is required"),
+  confirmNewPassword: yup.string()
+    .required("Please confirm your new password")
+    .oneOf([yup.ref("newPassword")], "Passwords must match"),
+});
+
 
