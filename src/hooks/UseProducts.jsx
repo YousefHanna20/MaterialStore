@@ -6,7 +6,8 @@ import { useLanguageStore } from '../store/languageStore';
 export const UseProducts = () => {
   const language = useLanguageStore((state)=> state.language);
   const getProducts = async ()=>{
-    const response = await axiosInstance.get('Products');
+    const response = await axiosInstance.get('Products' , { params: { page: 1, limit: 10 } });
+    console.log('full products response:', response.data);
     return response.data.response.data ;
   }
 

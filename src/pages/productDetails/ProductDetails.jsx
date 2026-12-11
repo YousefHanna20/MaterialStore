@@ -7,6 +7,7 @@ import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import useAddToCart from '../../hooks/useAddToCart';
 import { useAuthStore } from '../../store/useAuthStore';
 import { toast , Bounce } from 'react-toastify';
+import ReviewForm from '../../components/productDetails/ReviewForm';
 
 export default function ProductDetails() {
     const {id} = useParams();
@@ -61,6 +62,8 @@ export default function ProductDetails() {
      </Box>
      <Divider sx={{mt: 3, mb:3 , borderBottemWidth: 3}}/>
      {data.reviews.map((review)=> <ReviewItem review = {review} />) }
+
+     {token? <ReviewForm productId={data.id}/>:<Typography sx={{ mt: 3 }}>{t('reviewForm.loginToReview')}</Typography>}
       
      
     </>

@@ -8,7 +8,7 @@ export default function useCategories() {
     const language = useLanguageStore((state)=> state.language);
     const getCategories = async() => {
    
-        const response =await axiosInstance.get("Categories");
+        const response =await axiosInstance.get("Categories", { params: { page: 1, limit: 50 }});
         return response.data.response.data; 
     }
     return useQuery({

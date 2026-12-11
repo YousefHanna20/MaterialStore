@@ -69,6 +69,16 @@
         "status": "Status",
         "noOrders": "You have no orders yet",
         "loadError": "Failed to load your orders"
+    },
+    "reviewForm": {
+        "title": "Write a Review",
+        "comment": "Your Comment",
+        "note": "Only customers who purchased this product can leave a review.",
+        "submit": "Submit Review",
+        "submitting": "Submitting...",
+        "success": "Thank you! Your review was submitted",
+        "error": "Could not submit your review",
+        "loginToReview": "Please login to write a review"
     }
     
 

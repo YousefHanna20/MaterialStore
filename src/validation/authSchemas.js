@@ -72,3 +72,13 @@ export const changePasswordSchema = yup.object({
 });
 
 
+export const reviewSchema = yup.object({
+    rating: yup.number()
+      .transform((value, originalValue) => (originalValue === null || originalValue === '' ? undefined : value))
+      .required('Please select a rating')
+      .min(1, 'Please select a rating')
+      .max(5),
+    comment: yup.string().trim().required('Comment is required').min(3, 'Comment must be at least 3 chars'),
+});
+
+
