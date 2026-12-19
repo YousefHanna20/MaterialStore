@@ -11,7 +11,14 @@
         "categories": "الفئات",
         "products": "المنتجات",
         "loadCategoriesError": "فشل تحميل الفئات",
-        "loadProductError": "فشل تحميل المنتجات"
+        "loadProductError": "فشل تحميل المنتجات",
+        "shopNow": "تسوق الآن",
+        "shopByCategory": "تسوق حسب الفئة",
+        "deals": "العروض",
+        "newArrivals": "وصل حديثًا",
+        "bestSellers": "الأكثر مبيعًا",
+        "topRated": "الأعلى تقييمًا",
+        "browseAllCategories": "تصفح جميع الفئات"
     },
     "product-details": {
         "addToCart": "أضف إلى السلة",
@@ -78,5 +85,13 @@
         "success": "شكرًا لك! تم إرسال تقييمك",
         "error": "تعذر إرسال تقييمك",
         "loginToReview": "يرجى تسجيل الدخول لكتابة تقييم"
-}
+    },
+    "products": {
+        "category": "الفئة",
+        "all": "الكل",
+        "sort": "ترتيب حسب",
+        "priceLow": "السعر: من الأقل إلى الأعلى",
+        "priceHigh": "السعر: من الأعلى إلى الأقل",
+        "viewAll": "عرض الكل"
+    }
 }

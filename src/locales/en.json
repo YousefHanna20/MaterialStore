@@ -11,7 +11,14 @@
         "categories":"Categories",
         "products": "Products",
         "loadCategoriesError":"Failed to load Categories",
-        "loadProductError": "Failed to load categories"
+        "loadProductError": "Failed to load categories",
+        "shopNow": "Shop Now",
+        "shopByCategory": "Shop by Category",
+        "deals": "Deals",
+        "newArrivals": "New Arrivals",
+        "bestSellers": "Best Sellers",
+        "topRated": "Top Rated",
+        "browseAllCategories": "Browse All Categories"
     },
     "product-details":{
         "addToCart": "Add To Cart",
@@ -79,6 +86,14 @@
         "success": "Thank you! Your review was submitted",
         "error": "Could not submit your review",
         "loginToReview": "Please login to write a review"
+    },
+    "products": {
+        "category": "Category",
+        "all": "All",
+        "sort": "Sort by",
+        "priceLow": "Price: Low to High",
+        "priceHigh": "Price: High to Low",
+        "viewAll": "View all"
     }
     
 
