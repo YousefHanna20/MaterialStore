@@ -5,7 +5,9 @@
         "login": "Login",
         "register":"Register",
         "logout": "Logout",
-        "switchLanguage":"العربية"
+        "switchLanguage":"العربية",
+        "categories": "Categories",
+        "products": "Products"
     },
     "home":{
         "categories":"Categories",
@@ -26,7 +28,11 @@
         "inStock": "In Stock",
         "outStock": "Out of Stock",
         "reviews": "Reviews",
-        "noReviews": "No Reviews Yet"
+        "noReviews": "No Reviews Yet",
+        "added": "Added to cart",
+        "addError": "Could not add to cart",
+        "loadError": "Failed to load product details",
+        "related": "Related Items"
 
     },
     "cart":{
@@ -93,7 +99,11 @@
         "sort": "Sort by",
         "priceLow": "Price: Low to High",
         "priceHigh": "Price: High to Low",
-        "viewAll": "View all"
+        "viewAll": "View all",
+        "topRated": "Top Rated",
+        "nameAsc": "Name: A to Z",
+        "nameDesc": "Name: Z to A",
+        "showing": "Showing {{from}}-{{to}} of {{total}} products"
     }
     
 

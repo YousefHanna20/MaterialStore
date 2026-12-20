@@ -5,7 +5,9 @@
         "login": "تسجيل الدخول",
         "register": "إنشاء حساب",
         "logout": "تسجيل الخروج",
-        "switchLanguage": "English"
+        "switchLanguage": "English",
+        "categories": "الفئات",
+        "products": "المنتجات"
     },
     "home": {
         "categories": "الفئات",
@@ -26,7 +28,11 @@
         "inStock": "متوفر",
         "outStock": "غير متوفر",
         "reviews": "التقييمات",
-        "noReviews": "لا توجد تقييمات بعد"
+        "noReviews": "لا توجد تقييمات بعد",
+        "added": "تمت الإضافة إلى السلة",
+        "addError": "تعذرت الإضافة إلى السلة",
+        "loadError": "فشل تحميل تفاصيل المنتج",
+        "related": "منتجات ذو صلة"
     },
     "cart": {
         "empty": "السلة فارغة",
@@ -92,6 +98,10 @@
         "sort": "ترتيب حسب",
         "priceLow": "السعر: من الأقل إلى الأعلى",
         "priceHigh": "السعر: من الأعلى إلى الأقل",
-        "viewAll": "عرض الكل"
+        "viewAll": "عرض الكل",
+        "topRated": "الأعلى تقييمًا",
+        "nameAsc": "الاسم: أ إلى ي",
+        "nameDesc": "الاسم: ي إلى أ",
+        "showing": "عرض {{from}}-{{to}} من {{total}} منتج"
     }
 }

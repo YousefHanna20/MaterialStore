@@ -13,6 +13,8 @@ import ProtectedRouter from "./ProtectedRouter"
 import ProfileLayout from "./pages/profile/ProfileLayout"
 import ProfileInfo from "./pages/profile/ProfileInfo"
 import ProfileOrders from "./pages/profile/ProfileOrders"
+import Categories from './pages/categories/Categories'
+import ProductsPage from './pages/products/ProductsPage'
 
 const router = createBrowserRouter([
     {
@@ -23,7 +25,13 @@ const router = createBrowserRouter([
               index:true , element: <Home/>
             },
             {
+               path: 'products', element: <ProductsPage/>
+            },
+            {
                 path: 'products/:id' , element: <ProductDetails/>
+            },
+            {
+                path: 'categories' , element: <Categories/>
             },
             {
                 element:<ProtectedRouter/>,

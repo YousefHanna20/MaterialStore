@@ -39,6 +39,8 @@ export default function Navbar() {
         <Box sx = {{flexGrow: 1}}>
           <Button color= 'inherit' component = {Link}>{t('nav.home')}</Button>
           <Button color = 'inherit' component = {Link} to = '/cart'>{t('nav.carts')}</Button>
+          <Button color='inherit' component={Link} to='/categories' nativeButton={false}>{t('nav.categories')}</Button>
+          <Button color='inherit' component={Link} to='/products' nativeButton={false}>{t('nav.products')}</Button>
           { token ? <>
             <Button color = 'inherit' onClick = {logout}>{t('nav.logout')}</Button>
             </> : <>
