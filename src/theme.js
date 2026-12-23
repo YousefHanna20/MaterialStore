@@ -16,6 +16,7 @@ const lightPalette = {
     primary:'#171010',
 
   }
+  
 }
 
 const darkPalette ={

@@ -41,7 +41,19 @@
         "summary": "Order Summary",
         "checkout": "Checkout",
         "proceed": "Proceed To Checkout",
-        "clear": "Clear My Cart"
+        "clear": "Clear My Cart",
+        "title":"Shopping Cart",
+        "quantity": "Quantity",
+        "each": "each",
+        "total": "Total",
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "removed": "Item removed from cart",
+        "removeError": "Failed to remove item from cart",
+        "cleared": "Cart cleared",
+        "clearError": "Failed to clear the cart",
+        "loadError": "Failed to load cart items"
+
     },
     "login":{
         "login": "Login",

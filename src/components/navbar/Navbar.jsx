@@ -1,4 +1,4 @@
-import { AppBar,Toolbar ,  Box, Typography , Button, Tooltip, IconButton } from '@mui/material'
+import { AppBar,Toolbar ,  Box, Typography , Button, Tooltip, IconButton, Badge } from '@mui/material'
 import React from 'react'
 import { Link } from 'react-router'
 import { useAuthStore } from '../../store/useAuthStore'
@@ -8,6 +8,7 @@ import LightModeIcon from "@mui/icons-material/LightMode";
 import PersonIcon from '@mui/icons-material/Person';
 import { useLanguageStore } from '../../store/languageStore';
 import { useTranslation } from 'react-i18next';
+import useCart from '../../hooks/useCart';
 
 export default function Navbar() {
   const token = useAuthStore((state) => state.token);
@@ -15,6 +16,8 @@ export default function Navbar() {
   const toggleMode = useThemeStore((state) => state.toggleMode);
   const mode =useThemeStore((state)=> state.mode);
   const toggleLanguage = useLanguageStore((state)=> state.toggleLanguage);
+  const {data: cart} = useCart();
+  const cartCount = cart?.items?.length ?? 0;
   const {t} = useTranslation();
   return (
     <AppBar position= 'static'>
@@ -38,7 +41,7 @@ export default function Navbar() {
         </Button>
         <Box sx = {{flexGrow: 1}}>
           <Button color= 'inherit' component = {Link}>{t('nav.home')}</Button>
-          <Button color = 'inherit' component = {Link} to = '/cart'>{t('nav.carts')}</Button>
+          <Button color = 'inherit' component = {Link} to = '/cart'><Badge badgeContent={cartCount} color='secondary'>{t('nav.carts')}</Badge></Button>
           <Button color='inherit' component={Link} to='/categories' nativeButton={false}>{t('nav.categories')}</Button>
           <Button color='inherit' component={Link} to='/products' nativeButton={false}>{t('nav.products')}</Button>
           { token ? <>
