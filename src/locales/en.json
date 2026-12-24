@@ -64,7 +64,20 @@
         "checkout":"Checkout",
         "method": "Payment Method",
         "placeOrder": "Place Order",
-        "loadItemsError": "Failed to Load Cart Items"
+        "loadItemsError": "Failed to Load Cart Items",
+        "items": "Order Items",
+        "visa": "Visa",
+        "cash": "Cash on Delivery",
+        "visaNote": "You will be redirected to the payment page",
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "total": "Total",
+        "placing": "Placing order...",
+        "orderSuccess": "Order placed successfully",
+        "orderError": "Failed to place order",
+        "loadItemError": "Failed to load cart items",
+        "empty": "Your cart is empty",
+        "shopNow": "Shop Now"
     },
     "profile": {
         "myProfile": "My Profile",

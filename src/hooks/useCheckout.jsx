@@ -10,9 +10,10 @@ export default function useCheckout(){
         return response.data;
     }
     return useMutation({
-        mutationFn: [checkout],
+        mutationFn: checkout,
         onSuccess:()=>{
             queryClient.invalidateQueries({queryKey:['cart']})
+            queryClient.invalidateQueries({queryKey:['profile']})
         }
     })
 }
