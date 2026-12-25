@@ -1,13 +1,16 @@
 import axios from "axios";
+import axiosInstance from "../../api/axiosInstance";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Container, Box, Typography, TextField, Button, Alert } from "@mui/material";
+import { Container, Box, Typography, TextField, Button, Alert, Link as MuiLink } from "@mui/material";
 import { loginSchema } from "../../validation/authSchemas";
 import { Link } from "react-router";
 import { useNavigate } from "react-router";
 import { useAuthStore } from "../../store/useAuthStore";
 import { useTranslation } from "react-i18next";
+import AuthCard from "../../components/auth/AuthCard";
+import PasswordField from "../../components/auth/PasswordField";
 export default function Login() {
   const {register , handleSubmit ,formState: {errors , isSubmitting}} = useForm(
     {
@@ -21,7 +24,7 @@ export default function Login() {
   const {t} = useTranslation();
   const onSubmit = async(data) =>{
     try{
-      const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Login' , data);
+      const response = await axiosInstance.post('auth/Account/Login' , data);
       
       console.log(response);
       setSuccess(true);
@@ -36,29 +39,27 @@ export default function Login() {
       d?.message ||
       d?.title ||
       (d?.errors && Object.values(d.errors).flat().join(", ")) ||
-      "Something went wrong, please try again";
+      t('auth.somethingWrong');
       setServerError(message);
     }
   }
     return(
-      <Container maxWidth = 'sm'>
-        <Box sx={{boxShadow:3 , bgcolor: 'background.paper' , borderRadius:3}}>
-          <Typography variant = 'h4'component = 'h2' sx = {{mb:3 , textAlign:'center' }}>{t('login.login')}</Typography>
-          {serverError? <Alert severity='error'>{serverError}.</Alert>: ""}
-          {success? <Alert severity='success'>{success}</Alert>: ""}
-          <Box component = 'form' onSubmit = {handleSubmit(onSubmit)}>
-            <TextField label = "Email"  {...register('email')} error = {errors.email} helperText ={errors.email?.message}/>
-            <TextField label = "Password"  {...register('password')} error = {errors.password} helperText ={errors.password?.message}/>
-            <Button type = 'submit' variant = 'contained' fullWidth sx = {{mt:3}} disabled = {isSubmitting}>
-              {isSubmitting? "LOADING..." : "LOGIN"}
-            </Button>   
-            <Typography variant = 'body2' sx= {{m:2}}>{t('login.notHaveAccount')}
-              <Link to = '/register'>{t('login.register')}</Link>
-            </Typography> 
-            
+      <AuthCard title={t('auth.login')} subtitle={t('auth.loginSubtitle')} footer={
+        <Typography variant='body2'>{t('auth.noAccount')}{' '}<MuiLink component={Link} to='/register'>{t('auth.register')}</MuiLink></Typography>
+      }>
+        {serverError &&<Alert severity="error" sx={{mt:2}}>{serverError}</Alert>}
+        <Box component='form' onSubmit={handleSubmit(onSubmit)} noValidate>
+          <TextField label={t('auth.email')} type='email' {...register('email')} error={!!errors.email} helperText={errors.email?.message}/>
+          <PasswordField label={t('auth.password')}  {...register('password')} error={!!errors.password} helperText={errors.password?.message}/>
+          <Box sx={{ textAlign: 'end' }}>
+            <MuiLink component={Link} to='/forgotPass' variant="body2">{t('auth.forgot')}</MuiLink>
           </Box>
+          <Button type="submit" variant="contained" size="large" fullWidth disabled={isSubmitting} sx={{ mt: 3 }}>
+              {isSubmitting ? t('auth.loading') : t('auth.login')}
+          </Button>
         </Box>
-      </Container>
+      
+      </AuthCard>
     )
   
 

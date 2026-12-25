@@ -9,8 +9,14 @@ import theme, { getTheme } from './theme'
 import { useThemeStore } from './store/themeStore'
 import { useLanguageStore } from './store/languageStore'
 import i18n from "./i18n";
+import { CacheProvider } from '@emotion/react'
+import createCache from '@emotion/cache'
+import { prefixer } from 'stylis'
+import rtlPlugin from 'stylis-plugin-rtl'
 
 const queryClient = new QueryClient();
+const cacheRtl = createCache({ key: 'muirtl', stylisPlugins: [prefixer, rtlPlugin] });
+const cacheLtr = createCache({ key: 'muiltr' });
 
 export default function App() {
    const mode = useThemeStore((state) => state.mode);
@@ -25,7 +31,8 @@ export default function App() {
 
 
   return (
-    <ThemeProvider theme = {theme}>
+    <CacheProvider value={direction === 'rtl' ? cacheRtl : cacheLtr}>
+      <ThemeProvider theme = {theme}>
       <QueryClientProvider client = {queryClient}>
        <CssBaseline/>
       <RouterProvider router = {router}/>
@@ -33,6 +40,8 @@ export default function App() {
       <ReactQueryDevtools initialIsOpen = {false}/>
     </QueryClientProvider>
     </ThemeProvider>
+    </CacheProvider>
+    
     
     
   )

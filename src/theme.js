@@ -29,7 +29,7 @@ const darkPalette ={
   },
   background:{
     default:'#171010',
-    paper: '##211818.',
+    paper: '#211818',
   },
   text:{
     primary:'#f7f7f7',

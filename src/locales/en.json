@@ -55,10 +55,36 @@
         "loadError": "Failed to load cart items"
 
     },
-    "login":{
+    "auth":{
         "login": "Login",
+        "loginSubtitle": "Welcome back! Sign in to continue",
+        "email": "Email",
+        "password": "Password",
+        "forgot": "Forgot password?",
+        "noAccount": "Don't have an account?",
         "register": "Register",
-        "notHaveAccount": "Don't hava an account?"
+        "loading": "Loading...",
+        "createAccount": "Create Account",
+        "registerSubtitle": "Join MaterialStore to start shopping",
+        "fullName": "Full Name",
+        "userName": "User Name",
+        "phone": "Phone Number",
+        "haveAccount": "Already have an account?",
+        "registerSuccess": "Account created. Check your email to confirm it, then log in.",
+        "forgotTitle": "Forgot your password?",
+        "forgotSubtitle": "Enter your email and we'll send you a verification code",
+        "sendCode": "Send Code",
+        "codeSent": "Code sent. Check your email and spam folder",
+        "backToLogin": "Back to login",
+        "resetTitle": "Reset Password",
+        "resetSubtitle": "Enter the 4-digit code sent to your email and choose a new password",
+        "code": "Verification Code",
+        "newPassword": "New Password",
+        "confirmPassword": "Confirm New Password",
+        "reset": "Reset Password",
+        "resetSuccess": "Password reset. You can log in now.",
+        "resendCode": "Resend code",
+        "somethingWrong": "Something went wrong, please try again"
     },
     "checkout":{
         "checkout":"Checkout",
